@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Dictionary - Filler Words</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Tìm kiếm từ vựng..." onkeyup="searchWords()">
+            <!-- Nút bấm để chuyển sang trang Flashcard -->
+            <button onclick="window.location.href='flashcard.html';">Chuyển sang Flashcard</button>
+        </div>
+        <div class="table-container">
+            <table id="filler-table">
+                <thead>
+                    <tr>
+                        <th>Từ vựng</th>
+                        <th>Chức năng</th>
+                        <th>Tương đương tiếng Việt</th>
+                        <th>Ví dụ tiếng Anh</th>
+                        <th>Lưu ý</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Các dòng dữ liệu từ Filler Words sẽ được thêm vào đây -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

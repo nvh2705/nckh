@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', serif;
+    background: url('logo3.png') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px; /* Bo tròn cho container */
+    width: 80%;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    animation: float 5s infinite ease-in-out;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px; /* Bo tròn cho input */
+    font-size: 16px;
+    font-family: 'Times New Roman', serif;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.table-container {
+    overflow-y: auto;
+    max-height: 400px;
+    padding-right: 10px;
+}
+
+/* Cách ẩn thanh cuộn mặc định */
+.table-container::-webkit-scrollbar {
+    width: 0px;  /* Ẩn thanh cuộn */
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0; /* Xóa khoảng cách giữa các ô */
+    border-radius: 15px; /* Bo tròn cho bảng */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Thêm bóng cho bảng */
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Bỏ bo tròn cho th và td */
+th {
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.8); /* Màu nền tối cho tiêu đề */
+    color: white; /* Màu chữ cho tiêu đề */
+    z-index: 10;
+}
+
+td {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: black; /* Đổi màu chữ ở dưới thành đen */
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hiển thị thanh cuộn khi cuộn */
+.table-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.7); /* Màu thanh trượt */
+    border-radius: 6px; /* Bo tròn thanh trượt */
+    border: 2px solid rgba(255, 255, 255, 0.3); /* Viền thanh trượt */
+}
+
+/* Nút Flashcard */
+.search-box button {
+    padding: 10px 20px;
+    margin-top: 0px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.3); /* Nền mờ */
+    backdrop-filter: blur(10px); /* Hiệu ứng glass */
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.search-box button:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}

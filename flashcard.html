@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Filler Words</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS cho Flashcard */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            background: url('logo3.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Tiêu đề trang */
+        h1 {
+            font-size: 2em;
+            font-family: 'Times New Roman', serif;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4); /* Hiệu ứng nổi */
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5); /* Khung nền mờ */
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Hiệu ứng bóng */
+        }
+
+        .flashcard-container {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            width: 90%;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            flex-direction: row;
+            margin-top: 20px;
+        }
+
+        /* Flashcard có hiệu ứng nổi */
+        .flashcard {
+            width: 400px;
+            height: 500px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease-in-out, box-shadow 0.3s ease;
+            cursor: pointer;
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1); /* Liquid Glass Effect */
+            backdrop-filter: blur(10px); /* Liquid glass effect */
+            padding: 15px;
+        }
+
+        .flashcard:hover {
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3); /* Nổi lên khi hover */
+        }
+
+        .flashcard-inner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flashcard:hover .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-family: 'Times New Roman', serif;
+            color: #333;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+            flex-direction: column;     /* Cho phép nhiều dòng */
+            justify-content: center;    /* Căn giữa theo chiều dọc */
+            align-items: center;
+            text-align: center;         /* Căn chữ giữa */
+            word-wrap: break-word;      /* Xuống dòng khi dài */
+            white-space: normal;        /* Không ép cùng dòng */
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .flashcard-front {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .flashcard-back {
+            background-color: #e8e8e8;
+            color: #555;
+            transform: rotateY(180deg);
+            flex-direction: column;
+        }
+
+        /* Thêm hiệu ứng chuyển động */
+        .flashcard-container p {
+            font-size: 20px;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        /* Cải tiến căn chỉnh chữ và nội dung */
+        .flashcard-front p, .flashcard-back p {
+            font-size: 1.3em; /* Giảm kích thước chữ để phù hợp */
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Điều chỉnh responsive cho thiết bị nhỏ hơn */
+        @media (max-width: 768px) {
+            .flashcard {
+                width: 220px;
+                height: 320px;
+            }
+
+            .flashcard-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flashcard {
+                width: 180px;
+                height: 270px;
+            }
+
+            .flashcard-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tiêu đề trang với hiệu ứng nổi -->
+    <h1>Filler Words Flashcards</h1>
+
+    <div class="flashcard-container">
+        <!-- Các Flashcard sẽ được thêm vào đây thông qua JavaScript -->
+    </div>
+
+    <script>
+        const fillerWords = [
+            { word: "um", vietnamese: "Ừm", example: "Um, I don't know what to say." },
+            { word: "like", vietnamese: "Kiểu như", example: "I was, like, so surprised." },
+            { word: "well", vietnamese: "Thế thì", example: "Well, we need to consider the options." },
+            { word: "so", vietnamese: "Vậy thì", example: "So, what’s the plan?" },
+            { word: "you know", vietnamese: "Bạn biết đấy", example: "You know, this is a bit challenging." },
+            { word: "actually", vietnamese: "Thực ra", example: "Actually, I think we need to rethink this strategy." },
+            { word: "basically", vietnamese: "Nói chung là", example: "Basically, we need more resources to move forward." },
+            { word: "kind of", vietnamese: "Kiểu như", example: "It’s kind of like a big puzzle." },
+            { word: "I mean", vietnamese: "Ý tôi là", example: "I mean, we’ve been working on this for months." },
+            { word: "right", vietnamese: "Đúng không?", example: "We’ll meet tomorrow, right?" },
+            { word: "anyway", vietnamese: "Dù sao", example: "Anyway, we’ve discussed the main points. Let’s move on to the next item on the agenda." },
+            { word: "just", vietnamese: "Chỉ", example: "Just to clarify, are we meeting at the usual spot tomorrow?" },
+            { word: "literally", vietnamese: "Theo đúng nghĩa", example: "Literally, I’ve never seen such a high level of dedication in the team before." },
+            { word: "seriously", vietnamese: "Nghiêm túc", example: "Seriously, this is the last time I’m going to mention this, so we need to take action now." },
+            { word: "I guess", vietnamese: "Tôi đoán", example: "I guess we should try to find another solution." },
+            { word: "probably", vietnamese: "Có lẽ", example: "Probably, the best option is to take a step back and reassess the situation from a fresh perspective." },
+            { word: "obviously", vietnamese: "Rõ ràng là", example: "Obviously, we all want the project to succeed, so let’s work together to make it happen." },
+            { word: "I think", vietnamese: "Tôi nghĩ", example: "I think we need to address this issue before it escalates any further." },
+            { word: "definitely", vietnamese: "Chắc chắn", example: "Definitely, we should prioritize the tasks with the closest deadlines." },
+            { word: "maybe", vietnamese: "Có thể", example: "Maybe we should hold off on making a final decision until we have more information." },
+            { word: "honestly", vietnamese: "Thật lòng mà nói", example: "Honestly, I think we should have addressed this earlier, but it’s not too late to fix it." },
+            { word: "actually", vietnamese: "Thực tế thì", example: "Actually, I’ve been reviewing the data, and I believe there’s an error in the report." },
+            { word: "actually", vietnamese: "Thật ra", example: "Actually, I didn’t mean that." },
+            { word: "anyhow", vietnamese: "Dù sao đi nữa", example: "Anyhow, let’s continue with our plan." },
+            { word: "as I said", vietnamese: "Như tôi đã nói", example: "As I said, we should start early." },
+            { word: "as I told you", vietnamese: "Như tôi đã nói với bạn", example: "As I told you, this is important." },
+            { word: "as you know", vietnamese: "Như bạn biết", example: "As you know, deadlines are tight." },
+            { word: "at the end of the day", vietnamese: "Rốt cuộc", example: "At the end of the day, it’s your decision." },
+            { word: "by all means", vietnamese: "Bằng mọi cách", example: "By all means, take your time." },
+            { word: "come on", vietnamese: "Thôi nào", example: "Come on, it’s not that hard." },
+            { word: "for instance", vietnamese: "Ví dụ", example: "For instance, we could try a different approach." },
+            { word: "for real", vietnamese: "Thật chứ", example: "Are you serious? For real?" },
+            { word: "get this", vietnamese: "Nghe này", example: "Get this, he missed the train again." },
+            { word: "guess what", vietnamese: "Đoán xem", example: "Guess what! I got the job." },
+            { word: "honestly speaking", vietnamese: "Thật lòng mà nói", example: "Honestly speaking, I don’t agree." },
+            { word: "in fact", vietnamese: "Thực tế là", example: "In fact, it was easier than expected." },
+            { word: "in my opinion", vietnamese: "Theo tôi", example: "In my opinion, we should wait." },
+            { word: "in reality", vietnamese: "Thực tế", example: "In reality, things are more complicated." },
+            { word: "in short", vietnamese: "Tóm lại", example: "In short, we need a better plan." },
+            { word: "in the meantime", vietnamese: "Trong lúc đó", example: "In the meantime, I’ll start the report." },
+            { word: "indeed", vietnamese: "Thật vậy", example: "Indeed, it was a great idea." },
+            { word: "just saying", vietnamese: "Chỉ nói vậy thôi", example: "I’m fine, just saying." },
+            { word: "let’s say", vietnamese: "Giả sử", example: "Let’s say we finish early." },
+            { word: "listen", vietnamese: "Nghe này", example: "Listen, I have an idea." },
+            { word: "look here", vietnamese: "Nhìn này", example: "Look here, you need to check this." },
+            { word: "mind you", vietnamese: "Nhớ này", example: "Mind you, this is not easy." },
+            { word: "naturally", vietnamese: "Tự nhiên", example: "Naturally, we expected that." },
+            { word: "no kidding", vietnamese: "Không đùa đâu", example: "No kidding, she really won." },
+            { word: "obviously speaking", vietnamese: "Rõ ràng", example: "Obviously speaking, it’s the best choice." },
+            { word: "on the other hand", vietnamese: "Mặt khác", example: "On the other hand, we could try this." },
+            { word: "overall", vietnamese: "Nhìn chung", example: "Overall, the project went well." },
+            { word: "personally", vietnamese: "Cá nhân tôi", example: "Personally, I prefer coffee." },
+            { word: "quite frankly", vietnamese: "Thẳng thắn mà nói", example: "Quite frankly, I don’t care." },
+            { word: "right away", vietnamese: "Ngay lập tức", example: "Do it right away, please." },
+            { word: "say", vietnamese: "Nói", example: "Say, what do you think?" },
+            { word: "so to speak", vietnamese: "Nói cách khác", example: "He’s the leader, so to speak." },
+            { word: "so to say", vietnamese: "Nói vậy thôi", example: "She’s an expert, so to say." },
+            { word: "speak up", vietnamese: "Nói to lên", example: "Speak up, I can’t hear you." },
+            { word: "supposedly", vietnamese: "Theo lý thuyết", example: "Supposedly, this should work." },
+            { word: "take it easy", vietnamese: "Bình tĩnh", example: "Take it easy, everything is fine." },
+            { word: "that is", vietnamese: "Nghĩa là", example: "That is, we need to act now." },
+            { word: "to be fair", vietnamese: "Công bằng mà nói", example: "To be fair, she did her best." },
+            { word: "to be honest with you", vietnamese: "Thành thật mà nói với bạn", example: "To be honest with you, I’m tired." },
+            { word: "to sum up", vietnamese: "Tóm lại", example: "To sum up, we finished early." },
+            { word: "truthfully", vietnamese: "Thật lòng", example: "Truthfully, I don’t know." },
+            { word: "understandably", vietnamese: "Hiển nhiên", example: "Understandably, he was upset." },
+            { word: "you see", vietnamese: "Bạn thấy đấy", example: "You see, it’s complicated." },
+            { word: "you understand", vietnamese: "Bạn hiểu không", example: "You understand, right?" },
+            { word: "as a matter of fact", vietnamese: "Thực tế mà nói", example: "As a matter of fact, we arrived early." },
+            { word: "by the way, I think", vietnamese: "Nhân tiện, tôi nghĩ", example: "By the way, I think we should leave now." },
+            { word: "come to think of it", vietnamese: "Nghĩ lại mới thấy", example: "Come to think of it, this is quite useful." },
+            { word: "for what it’s worth", vietnamese: "Dù có thế nào", example: "For what it’s worth, I appreciate your effort." },
+            { word: "from my perspective", vietnamese: "Theo quan điểm tôi", example: "From my perspective, it’s fine." },
+            { word: "get real", vietnamese: "Thực tế đi", example: "Get real, it won’t work that way." },
+            { word: "for goodness’ sake", vietnamese: "Thương thay", example: "For goodness’ sake, calm down." },
+            { word: "as far as I know", vietnamese: "Theo tôi biết", example: "As far as I know, he’s reliable." },
+            { word: "at this point", vietnamese: "Tại thời điểm này", example: "At this point, we need to decide quickly." },
+            { word: "believe me", vietnamese: "Tin tôi đi", example: "Believe me, this is the right choice." },
+            { word: "don’t get me wrong", vietnamese: "Đừng hiểu nhầm", example: "Don’t get me wrong, I support you." },
+            { word: "for crying out loud", vietnamese: "Kêu trời", example: "For crying out loud, stop arguing." },
+            { word: "for heaven’s sake", vietnamese: "Vì trời", example: "For heaven’s sake, be patient." },
+            { word: "funny enough", vietnamese: "Thật buồn cười", example: "Funny enough, he missed the bus." },
+            { word: "here’s the thing", vietnamese: "Điều này là", example: "Here’s the thing, we need a plan." },
+            { word: "how come", vietnamese: "Sao vậy", example: "How come you are late?" },
+            { word: "in case", vietnamese: "Trong trường hợp", example: "In case it rains, bring an umbrella." },
+            { word: "in my view", vietnamese: "Theo tôi", example: "In my view, this is correct." },
+            { word: "in other words", vietnamese: "Nói cách khác", example: "In other words, we need to focus." },
+            { word: "in the first place", vietnamese: "Ngay từ đầu", example: "In the first place, this was avoidable." },
+            { word: "it goes without saying", vietnamese: "Không cần nói", example: "It goes without saying that we need to try." },
+            { word: "let’s be honest", vietnamese: "Hãy thành thật", example: "Let’s be honest, we all make mistakes." },
+            { word: "let’s face it", vietnamese: "Hãy đối mặt", example: "Let’s face it, life is unpredictable." },
+            { word: "look at it", vietnamese: "Nhìn vào đó", example: "Look at it, it’s interesting." },
+            { word: "make sense", vietnamese: "Hợp lý", example: "Does this make sense to you?" },
+            { word: "more importantly", vietnamese: "Quan trọng hơn", example: "More importantly, we need to act." },
+            { word: "needless to say", vietnamese: "Không cần nói thêm", example: "Needless to say, we should finish on time." },
+            { word: "on a side note", vietnamese: "Thêm nữa", example: "On a side note, I liked the presentation." },
+            { word: "on top of that", vietnamese: "Hơn nữa", example: "On top of that, we got extra resources." },
+            { word: "once again", vietnamese: "Một lần nữa", example: "Once again, thanks for your help." },
+            { word: "quite obviously", vietnamese: "Rõ ràng", example: "Quite obviously, he was not prepared." },
+            { word: "see", vietnamese: "Nhìn thấy", example: "See, this is the problem." },
+            { word: "so basically", vietnamese: "Vậy cơ bản", example: "So basically, we need more time." },
+            { word: "so far", vietnamese: "Cho tới nay", example: "So far, everything is fine." },
+            { word: "so to speak", vietnamese: "Nói vậy thôi", example: "So to speak, it’s just an example." },
+            { word: "speaking of", vietnamese: "Nói về", example: "Speaking of that, we should review it." },
+            { word: "surprisingly", vietnamese: "Ngạc nhiên", example: "Surprisingly, no one objected." },
+            { word: "to be honest", vietnamese: "Thành thật mà nói", example: "To be honest, I didn’t expect this." },
+            { word: "what I mean is", vietnamese: "Ý tôi là", example: "What I mean is, we need to focus." },
+            { word: "what’s more", vietnamese: "Hơn nữa", example: "What’s more, we need to act fast." },
+            { word: "you could say", vietnamese: "Bạn có thể nói", example: "You could say it’s complicated." },
+            { word: "you might say", vietnamese: "Bạn có thể nói", example: "You might say it’s tricky." },
+            { word: "you know what I’m saying", vietnamese: "Bạn hiểu tôi không", example: "You know what I’m saying, right?" },
+            { word: "as you can see", vietnamese: "Như bạn thấy", example: "As you can see, it works perfectly." },
+            { word: "basically speaking", vietnamese: "Nói chung", example: "Basically speaking, this is easy to understand." },
+            { word: "by the way, you know", vietnamese: "Nhân tiện, bạn biết", example: "By the way, you know, this is important." },
+            { word: "don’t forget", vietnamese: "Đừng quên", example: "Don’t forget to submit your work." },
+            { word: "for now", vietnamese: "Hiện tại", example: "For now, let’s focus on this task." },
+            { word: "here we go", vietnamese: "Bắt đầu thôi", example: "Here we go, we’re ready." },
+            { word: "how about that", vietnamese: "Thế sao", example: "How about that idea?" },
+            { word: "I’ll say", vietnamese: "Tôi sẽ nói", example: "I’ll say this is impressive." },
+            { word: "I suppose", vietnamese: "Tôi đoán", example: "I suppose we could try that." },
+            { word: "if you ask me", vietnamese: "Nếu bạn hỏi tôi", example: "If you ask me, I’d prefer tea." },
+            { word: "it seems", vietnamese: "Có vẻ như", example: "It seems we need more time." },
+            { word: "let’s assume", vietnamese: "Giả sử", example: "Let’s assume it works." },
+            { word: "let’s see", vietnamese: "Chúng ta hãy xem", example: "Let’s see what happens." },
+            { word: "my point is", vietnamese: "Ý tôi là", example: "My point is, this is important." },
+            { word: "naturally speaking", vietnamese: "Tự nhiên", example: "Naturally speaking, this is obvious." },
+            { word: "on the whole", vietnamese: "Nhìn chung", example: "On the whole, it’s acceptable." },
+            { word: "so then", vietnamese: "Vậy thì", example: "So then, we need to start now." },
+            { word: "so to conclude", vietnamese: "Tóm lại", example: "So to conclude, it was successful." },
+            { word: "to cut a long story short", vietnamese: "Nói ngắn gọn", example: "To cut a long story short, we finished early." },
+            { word: "to make matters worse", vietnamese: "Tệ hơn nữa", example: "To make matters worse, it started raining." },
+            { word: "to my knowledge", vietnamese: "Theo tôi biết", example: "To my knowledge, he hasn’t arrived yet." },
+            { word: "what I’m trying to say", vietnamese: "Điều tôi muốn nói", example: "What I’m trying to say is, stay calm." },
+            { word: "without a doubt", vietnamese: "Không nghi ngờ gì", example: "Without a doubt, this is true." },
+            { word: "you know", vietnamese: "Bạn biết đấy", example: "You know, it’s complicated." }
+            // Thêm đầy đủ 200 từ ở đây...
+        ];
+
+        const container = document.querySelector('.flashcard-container');
+
+        let currentIndex = 0;
+
+        function createFlashcard(word) {
+            const flashcard = document.createElement('div');
+            flashcard.classList.add('flashcard');
+            flashcard.innerHTML = `
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <p>${word.word}</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <p>${word.vietnamese}</p>
+                        <p><em>Example: ${word.example}</em></p>
+                    </div>
+                </div>
+            `;
+            return flashcard;
+        }
+
+        function showFlashcards() {
+            container.innerHTML = '';
+            const flashcard = createFlashcard(fillerWords[currentIndex]);
+            container.appendChild(flashcard);
+        }
+
+        // Hiển thị flashcard đầu tiên
+        showFlashcards();
+
+        // Chuyển qua flashcard tiếp theo khi click
+        container.addEventListener('click', function () {
+            currentIndex = (currentIndex + 1) % fillerWords.length;
+            showFlashcards();
+        });
+
+    </script>
+</body>
+</html>
